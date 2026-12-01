@@ -2,6 +2,7 @@ export function createMissionState() {
     return {
         crimeId: null,
         stage: "idle",
+        step: null,
         locationId: null,
         choices: {},
         flags: {},

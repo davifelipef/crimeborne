@@ -69,4 +69,19 @@ export default {
     "mission.notReady": "Você não possui os equipamentos necessários.",
 
     "action.confirmMission": "Confirmar missão",
+
+    "crime.storeRobbery.arrival": "A missão começou. Escolha como deseja prosseguir.",
+    "crime.storeRobbery.progress": "A polícia foi acionada! Você pode continuar ou encerrar a missão.",
+    "crime.storeRobbery.completed": "Objetivo concluído! Encerre a missão antes que a polícia chegue.",
+
+    "action.advance": "Avançar",
+    "action.withdraw": "Desistir",
+    "action.completeObjective": "Concluir objetivo",
+
+    "mission.timeRemaining": "Tempo restante",
+    "mission.loot": "Espólio da missão",
+
+    "mission.outcome.success": "Missão bem-sucedida",
+    "mission.outcome.aborted": "Missão abandonada",
+    "mission.outcome.timeout": "Tempo esgotado",
 };

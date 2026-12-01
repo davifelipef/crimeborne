@@ -1,0 +1,126 @@
+import { EVENTS } from "../data/events.js";
+import { SCREENS } from "../data/screens.js";
+
+import {
+    getCrimeDefinition,
+    meetsCrimeRequirements
+} from "./missions.js";
+
+import {
+    getMissionChoice,
+    applyMissionChoice
+} from "./mission-execution.js";
+
+export const MISSION_TIMER_ID = "mission";
+
+export function startMission(engine) {
+    const state = engine.getState();
+    const crimeId = state.mission.crimeId;
+
+    if (
+        state.screen !== SCREENS.PLANNING ||
+        state.mission.stage !== "planning" ||
+        !crimeId
+    ) {
+        throw new Error("No mission selected.");
+    }
+
+    if (!meetsCrimeRequirements(state.player, crimeId)) {
+        throw new Error("Mission requirements not met.");
+    }
+
+    const crime = getCrimeDefinition(crimeId);
+
+    engine.updateState(state => {
+        state.mission.stage = "execution";
+        state.mission.step = crime.initialStep;
+
+        state.mission.timer = {
+            duration: crime.duration,
+            startedAt: Date.now(),
+            active: true
+        };
+    });
+
+    engine.transitionTo(SCREENS.EXECUTION);
+
+    engine.startTimer(
+        MISSION_TIMER_ID,
+        crime.duration
+    );
+
+    engine.emit(EVENTS.MISSION_STARTED, {
+        crimeId
+    });
+}
+
+export function finishMission(engine, outcome) {
+    const state = engine.getState();
+
+    if (
+        state.screen !== SCREENS.EXECUTION ||
+        state.mission.stage !== "execution"
+    ) {
+        return;
+    }
+
+    engine.cancelTimer(MISSION_TIMER_ID);
+
+    engine.updateState(state => {
+        state.mission.stage = "resolution";
+        state.mission.timer.active = false;
+        state.mission.outcome = outcome;
+    });
+
+    engine.transitionTo(SCREENS.RESOLUTION);
+
+    engine.emit(
+        EVENTS.MISSION_FINISHED,
+        engine.getState().mission
+    );
+}
+
+export function executeMissionChoice(engine, choiceId) {
+    const state = engine.getState();
+
+    if (
+        state.screen !== SCREENS.EXECUTION ||
+        state.mission.stage !== "execution"
+    ) {
+        throw new Error("No active mission.");
+    }
+
+    const timer = engine.getTimer(MISSION_TIMER_ID);
+
+    if (!timer || timer.remaining === 0) {
+        finishMission(engine, "timeout");
+        return;
+    }
+
+    const choice = getMissionChoice(
+        state.mission,
+        choiceId
+    );
+
+    engine.updateState(state => {
+        applyMissionChoice(state, choice);
+    });
+
+    engine.emit(EVENTS.MISSION_CHOICE_MADE, {
+        crimeId: state.mission.crimeId,
+        step: state.mission.step,
+        choiceId
+    });
+
+    if (choice.outcome) {
+        finishMission(engine, choice.outcome);
+    }
+}
+
+export function registerMissionEvents(engine) {
+    engine.on(EVENTS.TIMER_COMPLETED, timer => {
+        if (timer.id === MISSION_TIMER_ID) {
+            finishMission(engine, "timeout");
+        }
+    });
+}

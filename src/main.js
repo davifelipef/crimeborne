@@ -17,6 +17,10 @@ import {
     applyTheme
 } from "./systems/preferences.js";
 
+import {
+    MISSION_TIMER_ID
+} from "./systems/mission-controller.js";
+
 const preferences = loadPreferences();
 
 setLanguage(preferences.language);
@@ -30,7 +34,10 @@ registerGameActions(engine);
 function render() {
     renderer.render(
         engine.getState(),
-        navigation.getCurrentView()
+        navigation.getCurrentView(),
+        {
+            timer: engine.getTimer(MISSION_TIMER_ID)
+        }
     );
 }
 
@@ -60,6 +67,18 @@ engine.on(EVENTS.GAME_RESET, () => {
 });
 
 engine.subscribe(render);
+
+engine.on(EVENTS.TIMER_STARTED, timer => {
+    if (timer.id === MISSION_TIMER_ID) {
+        renderer.updateTimer(timer);
+    }
+});
+
+engine.on(EVENTS.TIMER_TICK, timer => {
+    if (timer.id === MISSION_TIMER_ID) {
+        renderer.updateTimer(timer);
+    }
+});
 
 render();
 

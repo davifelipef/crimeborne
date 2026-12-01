@@ -1,0 +1,42 @@
+import { t, getLanguage } from "../i18n/i18n.js";
+import { renderTimer } from "./timer.js";
+
+export function renderMissionExecution(
+    container,
+    state,
+    context
+) {
+    const panel = document.createElement("div");
+    panel.className = "mission-execution";
+
+    const timerContainer = document.createElement("div");
+    timerContainer.id = "mission-timer";
+
+    const timer = context.timer;
+
+    if (timer) {
+        renderTimer(timerContainer, {
+            ...timer,
+            label: t("mission.timeRemaining")
+        });
+    }
+
+    const loot = document.createElement("div");
+    loot.className = "mission-loot";
+
+    const label = document.createElement("span");
+    label.textContent = t("mission.loot");
+
+    const value = document.createElement("strong");
+
+    value.textContent =
+        `$${state.mission.loot.money.toLocaleString(
+            getLanguage()
+        )}`;
+
+    loot.append(label, value);
+
+    panel.append(timerContainer, loot);
+
+    container.replaceChildren(panel);
+}

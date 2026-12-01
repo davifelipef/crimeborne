@@ -122,4 +122,8 @@ export class GameEngine {
 
         this.#notify();
     }
+
+    emit(eventName, payload) {
+        this.#events.emit(eventName, payload);
+    }
 }

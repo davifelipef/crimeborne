@@ -69,4 +69,19 @@ export default {
     "mission.notReady": "You do not have the required equipment.",
 
     "action.confirmMission": "Confirm mission",
+
+    "crime.storeRobbery.arrival": "The mission has begun. Choose how to proceed.",
+    "crime.storeRobbery.progress": "The police have been called! You can continue or finish the mission.",
+    "crime.storeRobbery.completed": "Objective completed! Finish the mission before the police arrive.",
+
+    "action.advance": "Advance",
+    "action.withdraw": "Withdraw",
+    "action.completeObjective": "Complete objective",
+
+    "mission.timeRemaining": "Time remaining",
+    "mission.loot": "Mission loot",
+
+    "mission.outcome.success": "Mission successful",
+    "mission.outcome.aborted": "Mission abandoned",
+    "mission.outcome.timeout": "Time expired",
 };

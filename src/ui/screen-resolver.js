@@ -1,0 +1,72 @@
+import { ACTIONS } from "../data/actions.js";
+
+import {
+    SCREEN_DEFINITIONS
+} from "../data/screens.js";
+
+import {
+    getCrimeDefinition
+} from "../systems/missions.js";
+
+import {
+    getCurrentStep
+} from "../systems/mission-execution.js";
+
+const DYNAMIC_DEFINITIONS = Object.freeze({
+    "mission-execution": (definition, state) => {
+        if (state.mission.stage !== "execution") {
+            return {
+                ...definition,
+                content: null,
+                actions: []
+            };
+        }
+
+        const crime = getCrimeDefinition(
+            state.mission.crimeId
+        );
+
+        const step = getCurrentStep(state.mission);
+
+        return {
+            ...definition,
+            title: crime.name,
+            description: step.description,
+
+            actions: step.choices.map(choice => ({
+                id: ACTIONS.MISSION_CHOICE,
+                label: choice.label,
+
+                payload: {
+                    choiceId: choice.id
+                }
+            }))
+        };
+    }
+});
+
+export function resolveScreen(state, view = null) {
+    const definition =
+        view ?? SCREEN_DEFINITIONS[state.screen];
+
+    if (!definition) {
+        throw new Error(
+            `Unknown screen: ${state.screen}`
+        );
+    }
+
+    if (!definition.dynamic) {
+        return definition;
+    }
+
+    const resolver =
+        DYNAMIC_DEFINITIONS[definition.dynamic];
+
+    if (!resolver) {
+        throw new Error(
+            `Unknown dynamic definition: ${definition.dynamic}`
+        );
+    }
+
+    return resolver(definition, state);
+}

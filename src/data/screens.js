@@ -60,17 +60,15 @@ export const SCREEN_DEFINITIONS = {
         title: "execution.title",
         description: "execution.description",
         illustration: null,
-        actions: [
-            {
-                id: ACTIONS.FINISH_MISSION,
-                label: "action.finishMission"
-            }
-        ]
+        content: "mission-execution",
+        dynamic: "mission-execution",
+        actions: []
     },
 
     [SCREENS.RESOLUTION]: {
         title: "resolution.title",
         description: "resolution.description",
+        content: "mission-resolution",
         illustration: null,
         actions: [
             {
