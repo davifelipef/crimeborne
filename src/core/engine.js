@@ -102,4 +102,24 @@ export class GameEngine {
 
         this.#notify();
     }
+
+    updateState(updater) {
+        if (typeof updater !== "function") {
+            throw new TypeError("Updater must be a function.");
+        }
+
+        const draft = this.getState();
+
+        updater(draft);
+
+        if (draft.screen !== this.#state.screen) {
+            throw new Error(
+                "Screen changes must use transitionTo()."
+            );
+        }
+
+        this.#state = structuredClone(draft);
+
+        this.#notify();
+    }
 }

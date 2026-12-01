@@ -11,7 +11,7 @@ export function renderCards(container, actions, onAction) {
         card.disabled = action.disabled ?? false;
 
         card.addEventListener("click", () => {
-            onAction(action.id);
+            onAction(action.id, action.payload ?? {});
         });
 
         return card;

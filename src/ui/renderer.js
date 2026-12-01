@@ -3,6 +3,7 @@ import { renderHUD } from "./hud.js";
 import { renderCards } from "./cards.js";
 import { t } from "../i18n/i18n.js";
 import { renderContent } from "./content.js";
+import { resolveActions } from "./action-availability.js";
 
 export class Renderer {
     #elements;
@@ -40,7 +41,7 @@ export class Renderer {
 
         renderCards(
             this.#elements.actions,
-            definition.actions,
+            resolveActions(definition.actions, state),
             this.#onAction
         );
     }

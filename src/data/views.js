@@ -1,5 +1,6 @@
 import { ACTIONS } from "./actions.js";
 import { SCREENS } from "./screens.js";
+import { getAvailableCrimes } from "../systems/missions.js";
 
 export const VIEW_DEFINITIONS = {
     commerce: {
@@ -104,5 +105,46 @@ export const VIEW_DEFINITIONS = {
                 label: "action.back"
             }
         ]
-    }
+    },
+
+    "mission-selection": {
+        screen: SCREENS.PLANNING,
+        title: "mission.selection.title",
+        description: "mission.selection.description",
+        illustration: null,
+
+        actions: [
+            ...getAvailableCrimes().map(crime => ({
+                id: ACTIONS.SELECT_CRIME,
+                label: crime.name,
+                payload: {
+                    crimeId: crime.id
+                }
+            })),
+
+            {
+                id: ACTIONS.BACK,
+                label: "action.back"
+            }
+        ]
+    },
+
+    "mission-planning": {
+        screen: SCREENS.PLANNING,
+        title: "mission.planning.title",
+        description: "mission.planning.description",
+        illustration: null,
+        content: "mission-planning",
+
+        actions: [
+            {
+                id: ACTIONS.CONFIRM_MISSION,
+                label: "action.confirmMission"
+            },
+            {
+                id: ACTIONS.BACK,
+                label: "action.back"
+            }
+        ]
+    },
 };

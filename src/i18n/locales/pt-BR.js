@@ -52,4 +52,21 @@ export default {
 
     "item.pistol.name": "Pistola",
     "item.pistol.description": "Arma básica do personagem.",
+
+    "crime.storeRobbery.name": "Assalto a uma loja",
+    "crime.storeRobbery.description": "Uma missão de risco com recompensa em dinheiro.",
+
+    "mission.selection.title": "Selecionar missão",
+    "mission.selection.description": "Escolha o próximo crime.",
+
+    "mission.planning.title": "Preparação",
+    "mission.planning.description": "Verifique os requisitos da missão.",
+
+    "mission.requirements": "Equipamentos necessários",
+    "mission.available": "Disponível",
+    "mission.unavailable": "Indisponível",
+    "mission.ready": "Você está pronto para iniciar a missão.",
+    "mission.notReady": "Você não possui os equipamentos necessários.",
+
+    "action.confirmMission": "Confirmar missão",
 };

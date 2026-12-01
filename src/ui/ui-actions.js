@@ -6,7 +6,16 @@ export function createUIActionHandler({
     settings,
     render
 }) {
-    return function handleUIAction(actionId) {
+    function openView(viewId) {
+        navigation.open(
+            viewId,
+            engine.getState().screen
+        );
+
+        render();
+    }
+
+    return function handleUIAction(actionId, payload = {}) {
         if (actionId === ACTIONS.SETTINGS) {
             settings.open();
             return;
@@ -18,18 +27,22 @@ export function createUIActionHandler({
             return;
         }
 
-        if (actionId.startsWith("view:")) {
-            const viewId = actionId.slice("view:".length);
-
-            navigation.open(
-                viewId,
-                engine.getState().screen
-            );
-
-            render();
+        if (actionId === ACTIONS.START_MISSION) {
+            openView("mission-selection");
             return;
         }
 
-        engine.executeAction(actionId);
+        if (actionId === ACTIONS.SELECT_CRIME) {
+            engine.executeAction(actionId, payload);
+            openView("mission-planning");
+            return;
+        }
+
+        if (actionId.startsWith("view:")) {
+            openView(actionId.slice("view:".length));
+            return;
+        }
+
+        engine.executeAction(actionId, payload);
     };
 }
