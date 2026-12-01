@@ -1,7 +1,20 @@
 import "./styles/main.css";
+
 import { GameEngine } from "./core/engine.js";
+import { handleAction } from "./core/action-handler.js";
+import { Renderer } from "./ui/renderer.js";
 
 const engine = new GameEngine();
+
+const renderer = new Renderer((actionId) => {
+    handleAction(engine, actionId);
+});
+
+engine.subscribe((state) => {
+    renderer.render(state);
+});
+
+renderer.render(engine.getState());
 
 if (import.meta.env.DEV) {
     window.engine = engine;
@@ -18,4 +31,3 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 console.info("Crimeborne initialized.");
-console.log(engine.getState());

@@ -1,0 +1,69 @@
+import { SCREEN_DEFINITIONS } from "../data/screens.js";
+import { renderHUD } from "./hud.js";
+import { renderCards } from "./cards.js";
+
+export class Renderer {
+    #elements;
+    #onAction;
+
+    constructor(onAction) {
+        this.#onAction = onAction;
+
+        this.#elements = {
+            hud: document.querySelector("#hud"),
+            illustration: document.querySelector("#illustration"),
+            info: document.querySelector("#screen-info"),
+            indicators: document.querySelector("#indicators"),
+            actions: document.querySelector("#actions")
+        };
+    }
+
+    render(state) {
+        const screen = SCREEN_DEFINITIONS[state.screen];
+
+        if (!screen) {
+            throw new Error(`Unknown screen: ${state.screen}`);
+        }
+
+        renderHUD(this.#elements.hud, state);
+
+        this.#renderInfo(screen);
+        this.#renderIllustration(screen);
+
+        this.#elements.indicators.replaceChildren();
+
+        renderCards(
+            this.#elements.actions,
+            screen.actions ?? [],
+            this.#onAction
+        );
+    }
+
+    #renderInfo(screen) {
+        const title = document.createElement("h1");
+        title.textContent = screen.title;
+
+        const description = document.createElement("p");
+        description.textContent = screen.description ?? "";
+
+        this.#elements.info.replaceChildren(title, description);
+    }
+
+    #renderIllustration(screen) {
+        const container = this.#elements.illustration;
+
+        container.replaceChildren();
+        container.hidden = !screen.illustration;
+
+        if (!screen.illustration) {
+            return;
+        }
+
+        const image = document.createElement("img");
+
+        image.src = screen.illustration;
+        image.alt = screen.illustrationAlt ?? "";
+
+        container.append(image);
+    }
+}
