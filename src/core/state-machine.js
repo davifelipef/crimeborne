@@ -1,9 +1,22 @@
 import { SCREENS } from "../data/screens.js";
 
 const TRANSITIONS = Object.freeze({
-    [SCREENS.PLANNING]: [SCREENS.EXECUTION],
-    [SCREENS.EXECUTION]: [SCREENS.RESOLUTION],
-    [SCREENS.RESOLUTION]: [SCREENS.PLANNING]
+    [SCREENS.PLANNING]: [
+        SCREENS.EXECUTION,
+        SCREENS.EXPLORATION
+    ],
+
+    [SCREENS.EXPLORATION]: [
+        SCREENS.PLANNING
+    ],
+
+    [SCREENS.EXECUTION]: [
+        SCREENS.RESOLUTION
+    ],
+
+    [SCREENS.RESOLUTION]: [
+        SCREENS.PLANNING
+    ]
 });
 
 export class StateMachine {

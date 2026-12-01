@@ -16,4 +16,14 @@ export function registerGameActions(engine) {
         ACTIONS.CONTINUE,
         () => engine.transitionTo(SCREENS.PLANNING)
     );
+
+    engine.registerAction(
+        ACTIONS.EXPLORE,
+        () => engine.transitionTo(SCREENS.EXPLORATION)
+    );
+
+    engine.registerAction(
+        ACTIONS.RETURN_TO_PLANNING,
+        () => engine.transitionTo(SCREENS.PLANNING)
+    );
 }

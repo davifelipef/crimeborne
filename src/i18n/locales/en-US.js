@@ -23,5 +23,26 @@ export default {
     "settings.theme": "Theme",
     "settings.light": "Light",
     "settings.dark": "Dark",
-    "settings.close": "Close"
+    "settings.close": "Close",
+
+    "exploration.title": "Exploration",
+    "exploration.description": "Choose your destination.",
+
+    "commerce.title": "Commerce",
+    "commerce.description": "Choose an establishment.",
+
+    "vehicles.title": "Vehicles",
+    "properties.title": "Properties",
+
+    "action.explore": "Exploration",
+    "action.commerce": "Commerce",
+    "action.vehicles": "Vehicles",
+    "action.properties": "Properties",
+    "action.back": "Back",
+
+    "shop.weapons": "Weapon shop",
+    "shop.grocery": "Grocery store",
+    "shop.mechanic": "Repair shop",
+
+    "common.comingSoon": "Coming soon.",
 };

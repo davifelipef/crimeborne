@@ -1,11 +1,13 @@
 import "./styles/main.css";
 
 import { GameEngine } from "./core/engine.js";
-import { ACTIONS } from "./data/actions.js";
+import { EVENTS } from "./data/events.js";
 import { registerGameActions } from "./systems/game-actions.js";
 
 import { Renderer } from "./ui/renderer.js";
 import { Settings } from "./ui/settings.js";
+import { NavigationManager } from "./ui/navigation.js";
+import { createUIActionHandler } from "./ui/ui-actions.js";
 
 import { setLanguage } from "./i18n/i18n.js";
 
@@ -21,34 +23,49 @@ setLanguage(preferences.language);
 applyTheme(preferences.theme);
 
 const engine = new GameEngine();
+const navigation = new NavigationManager();
 
 registerGameActions(engine);
+
+function render() {
+    renderer.render(
+        engine.getState(),
+        navigation.getCurrentView()
+    );
+}
 
 const settings = new Settings(preferences, (updated) => {
     setLanguage(updated.language);
     applyTheme(updated.theme);
     savePreferences(updated);
 
-    renderer.render(engine.getState());
+    render();
 });
 
-const renderer = new Renderer((actionId) => {
-    if (actionId === ACTIONS.SETTINGS) {
-        settings.open();
-        return;
-    }
-
-    engine.executeAction(actionId);
+const handleUIAction = createUIActionHandler({
+    engine,
+    navigation,
+    settings,
+    render
 });
 
-engine.subscribe((state) => {
-    renderer.render(state);
+const renderer = new Renderer(handleUIAction);
+
+engine.on(EVENTS.SCREEN_CHANGED, () => {
+    navigation.reset();
 });
 
-renderer.render(engine.getState());
+engine.on(EVENTS.GAME_RESET, () => {
+    navigation.reset();
+});
+
+engine.subscribe(render);
+
+render();
 
 if (import.meta.env.DEV) {
     window.engine = engine;
+    window.navigation = navigation;
 }
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

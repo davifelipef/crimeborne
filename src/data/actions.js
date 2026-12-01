@@ -4,5 +4,8 @@ export const ACTIONS = Object.freeze({
     CONTINUE: "continue",
     INVENTORY: "inventory",
     CAREER: "career",
-    SETTINGS: "settings"
+    SETTINGS: "settings",
+    EXPLORE: "explore",
+    RETURN_TO_PLANNING: "return-to-planning",
+    BACK: "back"
 });

@@ -19,23 +19,23 @@ export class Renderer {
         };
     }
 
-    render(state) {
-        const screen = SCREEN_DEFINITIONS[state.screen];
+    render(state, view = null) {
+        const definition = view ?? SCREEN_DEFINITIONS[state.screen];
 
-        if (!screen) {
+        if (!definition) {
             throw new Error(`Unknown screen: ${state.screen}`);
         }
 
         renderHUD(this.#elements.hud, state);
 
-        this.#renderInfo(screen);
-        this.#renderIllustration(screen);
+        this.#renderInfo(definition);
+        this.#renderIllustration(definition);
 
         this.#elements.indicators.replaceChildren();
 
         renderCards(
             this.#elements.actions,
-            screen.actions ?? [],
+            definition.actions,
             this.#onAction
         );
     }
