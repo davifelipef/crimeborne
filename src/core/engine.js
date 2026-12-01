@@ -1,15 +1,21 @@
 import { createGameState } from "../state/game-state.js";
+import { EVENTS } from "../data/events.js";
+
 import { StateMachine } from "./state-machine.js";
+import { EventManager } from "./event-manager.js";
+import { ActionManager } from "./action-manager.js";
 
 export class GameEngine {
     #state;
     #stateMachine;
-    #listeners;
+    #events;
+    #actions;
 
     constructor(initialState = createGameState()) {
         this.#state = structuredClone(initialState);
         this.#stateMachine = new StateMachine();
-        this.#listeners = new Set();
+        this.#events = new EventManager();
+        this.#actions = new ActionManager();
     }
 
     getState() {
@@ -17,30 +23,61 @@ export class GameEngine {
     }
 
     subscribe(listener) {
-        this.#listeners.add(listener);
+        return this.on(EVENTS.STATE_CHANGED, listener);
+    }
 
-        return () => {
-            this.#listeners.delete(listener);
-        };
+    on(eventName, listener) {
+        return this.#events.on(eventName, listener);
     }
 
     #notify() {
-        for (const listener of this.#listeners) {
-            listener(this.getState());
-        }
+        this.#events.emit(
+            EVENTS.STATE_CHANGED,
+            this.getState()
+        );
+    }
+
+    registerAction(actionId, handler) {
+        this.#actions.register(actionId, handler);
+    }
+
+    executeAction(actionId, payload = {}) {
+        const result = this.#actions.execute(
+            actionId,
+            payload
+        );
+
+        this.#events.emit(EVENTS.ACTION_EXECUTED, {
+            actionId,
+            payload
+        });
+
+        return result;
     }
 
     transitionTo(screen) {
+        const previous = this.#state.screen;
+
         this.#state.screen = this.#stateMachine.transition(
-            this.#state.screen,
+            previous,
             screen
         );
+
+        this.#events.emit(EVENTS.SCREEN_CHANGED, {
+            previous,
+            current: this.#state.screen
+        });
 
         this.#notify();
     }
 
     reset() {
         this.#state = createGameState();
+
+        this.#events.emit(
+            EVENTS.GAME_RESET,
+            this.getState()
+        );
 
         this.#notify();
     }

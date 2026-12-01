@@ -1,7 +1,8 @@
 import "./styles/main.css";
 
 import { GameEngine } from "./core/engine.js";
-import { handleAction } from "./core/action-handler.js";
+import { ACTIONS } from "./data/actions.js";
+import { registerGameActions } from "./systems/game-actions.js";
 
 import { Renderer } from "./ui/renderer.js";
 import { Settings } from "./ui/settings.js";
@@ -21,6 +22,8 @@ applyTheme(preferences.theme);
 
 const engine = new GameEngine();
 
+registerGameActions(engine);
+
 const settings = new Settings(preferences, (updated) => {
     setLanguage(updated.language);
     applyTheme(updated.theme);
@@ -30,12 +33,12 @@ const settings = new Settings(preferences, (updated) => {
 });
 
 const renderer = new Renderer((actionId) => {
-    if (actionId === "settings") {
+    if (actionId === ACTIONS.SETTINGS) {
         settings.open();
         return;
     }
 
-    handleAction(engine, actionId);
+    engine.executeAction(actionId);
 });
 
 engine.subscribe((state) => {

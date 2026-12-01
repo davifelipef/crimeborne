@@ -1,3 +1,5 @@
+import { ACTIONS } from "./actions.js";
+
 export const SCREENS = Object.freeze({
     PLANNING: "planning",
     EXECUTION: "execution",
@@ -11,21 +13,21 @@ export const SCREEN_DEFINITIONS = {
         illustration: null,
         actions: [
             {
-                id: "start-mission",
+                id: ACTIONS.START_MISSION,
                 label: "action.startMission"
             },
             {
-                id: "inventory",
+                id: ACTIONS.INVENTORY,
                 label: "action.inventory",
                 disabled: true
             },
             {
-                id: "career",
+                id: ACTIONS.CAREER,
                 label: "action.career",
                 disabled: true
             },
             {
-                id: "settings",
+                id: ACTIONS.SETTINGS,
                 label: "action.settings"
             }
         ]
@@ -37,7 +39,7 @@ export const SCREEN_DEFINITIONS = {
         illustration: null,
         actions: [
             {
-                id: "finish-mission",
+                id: ACTIONS.FINISH_MISSION,
                 label: "action.finishMission"
             }
         ]
@@ -49,7 +51,7 @@ export const SCREEN_DEFINITIONS = {
         illustration: null,
         actions: [
             {
-                id: "continue",
+                id: ACTIONS.CONTINUE,
                 label: "action.continue"
             }
         ]
