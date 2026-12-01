@@ -1,7 +1,11 @@
 import "./styles/main.css";
-import { createGameState } from "./state/game-state.js";
+import { GameEngine } from "./core/engine.js";
 
-const gameState = createGameState();
+const engine = new GameEngine();
+
+if (import.meta.env.DEV) {
+    window.engine = engine;
+}
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
@@ -14,4 +18,4 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 console.info("Crimeborne initialized.");
-console.log(gameState);
+console.log(engine.getState());
