@@ -4,18 +4,21 @@ import { EVENTS } from "../data/events.js";
 import { StateMachine } from "./state-machine.js";
 import { EventManager } from "./event-manager.js";
 import { ActionManager } from "./action-manager.js";
+import { TimerManager } from "./timer-manager.js";
 
 export class GameEngine {
     #state;
     #stateMachine;
     #events;
     #actions;
+    #timers;
 
     constructor(initialState = createGameState()) {
         this.#state = structuredClone(initialState);
         this.#stateMachine = new StateMachine();
         this.#events = new EventManager();
         this.#actions = new ActionManager();
+        this.#timers = new TimerManager(this.#events);
     }
 
     getState() {
@@ -55,6 +58,22 @@ export class GameEngine {
         return result;
     }
 
+    startTimer(timerId, duration) {
+        this.#timers.start(timerId, duration);
+    }
+
+    getTimer(timerId) {
+        return this.#timers.get(timerId);
+    }
+
+    hasTimer(timerId) {
+        return this.#timers.has(timerId);
+    }
+
+    cancelTimer(timerId) {
+        return this.#timers.cancel(timerId);
+    }
+
     transitionTo(screen) {
         const previous = this.#state.screen;
 
@@ -72,6 +91,8 @@ export class GameEngine {
     }
 
     reset() {
+        this.#timers.clear();
+
         this.#state = createGameState();
 
         this.#events.emit(
