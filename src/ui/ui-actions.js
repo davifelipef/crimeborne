@@ -4,7 +4,9 @@ export function createUIActionHandler({
     engine,
     navigation,
     settings,
-    render
+    render,
+    nextPage,
+    previousPage
 }) {
     function openView(viewId) {
         navigation.open(
@@ -15,9 +17,24 @@ export function createUIActionHandler({
         render();
     }
 
-    return function handleUIAction(actionId, payload = {}) {
+    return function handleUIAction(
+        actionId,
+        payload = {}
+    ) {
         if (actionId === ACTIONS.SETTINGS) {
             settings.open();
+            return;
+        }
+
+        if (actionId === ACTIONS.NEXT_PAGE) {
+            nextPage();
+            render();
+            return;
+        }
+
+        if (actionId === ACTIONS.PREVIOUS_PAGE) {
+            previousPage();
+            render();
             return;
         }
 

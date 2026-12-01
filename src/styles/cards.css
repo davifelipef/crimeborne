@@ -32,3 +32,9 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+.action-card[data-action="next-page"],
+.action-card[data-action="previous-page"] {
+    border-style: dashed;
+    color: var(--color-muted);
+}

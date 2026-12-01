@@ -84,4 +84,6 @@ export default {
     "mission.outcome.success": "Mission successful",
     "mission.outcome.aborted": "Mission abandoned",
     "mission.outcome.timeout": "Time expired",
+
+    "action.moreOptions": "More options",
 };

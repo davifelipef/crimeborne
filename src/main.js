@@ -53,17 +53,22 @@ const handleUIAction = createUIActionHandler({
     engine,
     navigation,
     settings,
-    render
+    render,
+
+    nextPage: () => renderer.nextPage(),
+    previousPage: () => renderer.previousPage()
 });
 
 const renderer = new Renderer(handleUIAction);
 
 engine.on(EVENTS.SCREEN_CHANGED, () => {
     navigation.reset();
+    renderer.resetPagination();
 });
 
 engine.on(EVENTS.GAME_RESET, () => {
     navigation.reset();
+    renderer.resetPagination();
 });
 
 engine.subscribe(render);

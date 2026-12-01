@@ -3,6 +3,8 @@ export const ACTIONS = Object.freeze({
     SELECT_CRIME: "select-crime",
     CONFIRM_MISSION: "confirm-mission",
     MISSION_CHOICE: "mission-choice",
+    NEXT_PAGE: "next-page",
+    PREVIOUS_PAGE: "previous-page",
     FINISH_MISSION: "finish-mission",
     CONTINUE: "continue",
     INVENTORY: "inventory",

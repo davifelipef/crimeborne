@@ -6,10 +6,12 @@ import { resolveActions } from "./action-availability.js";
 import { resolveScreen } from "./screen-resolver.js";
 import { renderEffects } from "./effects.js";
 import { renderTimer } from "./timer.js";
+import { PaginationManager } from "./pagination.js";
 
 export class Renderer {
     #elements;
     #onAction;
+    #pagination = new PaginationManager();
 
     constructor(onAction) {
         this.#onAction = onAction;
@@ -53,9 +55,26 @@ export class Renderer {
             context
         );
 
+        const actions = resolveActions(
+            definition.actions,
+            state
+        );
+
+        const paginationContext = JSON.stringify([
+            state.screen,
+            view?.title ?? null,
+            state.mission.crimeId,
+            state.mission.step
+        ]);
+
+        const visibleActions = this.#pagination.resolve(
+            actions,
+            paginationContext
+        );
+
         renderCards(
             this.#elements.actions,
-            resolveActions(definition.actions, state),
+            visibleActions,
             this.#onAction
         );
 
@@ -92,5 +111,17 @@ export class Renderer {
             : "";
 
         container.append(image);
+    }
+
+    nextPage() {
+        this.#pagination.next();
+    }
+
+    previousPage() {
+        this.#pagination.previous();
+    }
+
+    resetPagination() {
+        this.#pagination.reset();
     }
 }
