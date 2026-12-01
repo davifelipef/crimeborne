@@ -35,6 +35,10 @@ export function startMission(engine) {
         state.mission.stage = "execution";
         state.mission.step = crime.initialStep;
 
+        state.mission.flags = structuredClone(
+            crime.initialFlags ?? {}
+        );
+
         state.mission.timer = {
             duration: crime.duration,
             startedAt: Date.now(),

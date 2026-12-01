@@ -4,17 +4,21 @@ export function createMissionState() {
         stage: "idle",
         step: null,
         locationId: null,
-        choices: {},
+
+        choices: [],
         flags: {},
+
         loot: {
             money: 0,
             items: []
         },
+
         timer: {
             duration: 0,
             startedAt: null,
             active: false
         },
+
         outcome: null
     };
 }

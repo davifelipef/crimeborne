@@ -9,7 +9,8 @@ import {
 } from "../systems/missions.js";
 
 import {
-    getCurrentStep
+    getCurrentStep,
+    isChoiceAvailable
 } from "../systems/mission-execution.js";
 
 const DYNAMIC_DEFINITIONS = Object.freeze({
@@ -39,7 +40,12 @@ const DYNAMIC_DEFINITIONS = Object.freeze({
 
                 payload: {
                     choiceId: choice.id
-                }
+                },
+
+                disabled: !isChoiceAvailable(
+                    state.mission,
+                    choice
+                )
             }))
         };
     }

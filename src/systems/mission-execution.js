@@ -5,12 +5,28 @@ export function getCurrentStep(mission) {
     const crime = getCrimeDefinition(mission.crimeId);
 
     if (!Object.hasOwn(crime.steps, mission.step)) {
-        throw new Error(
-            `Unknown mission step: ${mission.step}`
-        );
+        throw new Error(`Unknown step: ${mission.step}`);
     }
 
     return crime.steps[mission.step];
+}
+
+export function isChoiceAvailable(mission, choice) {
+    if (choice.repeatable === false) {
+        const alreadyExecuted = mission.choices.some(
+            entry => entry.choiceId === choice.id
+        );
+
+        if (alreadyExecuted) {
+            return false;
+        }
+    }
+
+    const conditions = choice.conditions ?? {};
+
+    return Object.entries(conditions).every(
+        ([key, value]) => mission.flags[key] === value
+    );
 }
 
 export function getMissionChoice(mission, choiceId) {
@@ -21,9 +37,11 @@ export function getMissionChoice(mission, choiceId) {
     );
 
     if (!choice) {
-        throw new Error(
-            `Unavailable mission choice: ${choiceId}`
-        );
+        throw new Error(`Unknown choice: ${choiceId}`);
+    }
+
+    if (!isChoiceAvailable(mission, choice)) {
+        throw new Error(`Unavailable choice: ${choiceId}`);
     }
 
     return choice;
@@ -36,8 +54,18 @@ export function applyMissionChoice(state, choice) {
 
     const effects = choice.effects ?? {};
 
-    state.mission.choices[state.mission.step] =
-        choice.id;
+    state.mission.choices.push({
+        step: state.mission.step,
+        choiceId: choice.id,
+        timestamp: Date.now()
+    });
+
+    if (effects.flags) {
+        Object.assign(
+            state.mission.flags,
+            effects.flags
+        );
+    }
 
     if (effects.wanted !== undefined) {
         state.player.wantedLevel = changeWantedLevel(
@@ -47,11 +75,9 @@ export function applyMissionChoice(state, choice) {
     }
 
     if (effects.rewardFraction !== undefined) {
-        const reward = Math.floor(
+        state.mission.loot.money += Math.floor(
             crime.reward.money * effects.rewardFraction
         );
-
-        state.mission.loot.money += reward;
     }
 
     if (choice.next) {
