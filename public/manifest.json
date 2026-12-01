@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Crimeborne",
+  "short_name": "Crimeborne",
+  "description": "A card-based crime simulator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "lang": "en",
+  "categories": ["games", "entertainment"]
+}

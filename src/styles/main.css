@@ -1,0 +1,43 @@
+@import "./layout.css";
+@import "./cards.css";
+@import "./effects.css";
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+
+    color-scheme: dark;
+
+    --color-background: #141414;
+    --color-surface: #202020;
+    --color-border: #353535;
+    --color-text: #f0f0f0;
+    --color-muted: #999999;
+    --color-success: #65b87a;
+    --color-warning: #e5b94c;
+    --color-danger: #d94b4b;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}

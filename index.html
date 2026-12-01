@@ -1,13 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>crimeborne</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+
+        <meta name="theme-color" content="#141414" />
+
+        <meta
+            name="description"
+            content="A card-based crime simulator with consequence-driven gameplay."
+        />
+
+        <link rel="manifest" href="./manifest.json" />
+
+        <title>Crimeborne</title>
+    </head>
+
+    <body>
+        <div id="app">
+            <header id="hud"></header>
+
+            <main id="screen">
+                <div id="illustration" hidden></div>
+
+                <section id="screen-info"></section>
+
+                <section id="indicators"></section>
+
+                <section id="actions"></section>
+            </main>
+
+            <div id="overlay" aria-hidden="true"></div>
+        </div>
+
+        <script type="module" src="/src/main.js"></script>
+    </body>
 </html>
