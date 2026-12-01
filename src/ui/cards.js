@@ -1,3 +1,5 @@
+import { t } from "../i18n/i18n.js";
+
 export function renderCards(container, actions, onAction) {
     const cards = actions.map((action) => {
         const card = document.createElement("button");
@@ -5,7 +7,7 @@ export function renderCards(container, actions, onAction) {
         card.type = "button";
         card.className = "action-card";
         card.dataset.action = action.id;
-        card.textContent = action.label;
+        card.textContent = t(action.label);
         card.disabled = action.disabled ?? false;
 
         card.addEventListener("click", () => {

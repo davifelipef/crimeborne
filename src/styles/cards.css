@@ -19,8 +19,8 @@
         transform 150ms;
 }
 
-.action-card:hover {
-    background: #292929;
+.action-card:not(:disabled):hover {
+    background: var(--color-surface-hover);
     border-color: var(--color-muted);
 }
 

@@ -6,52 +6,51 @@ export const SCREENS = Object.freeze({
 
 export const SCREEN_DEFINITIONS = {
     [SCREENS.PLANNING]: {
-        title: "Planning",
-        description: "Choose your next move.",
+        title: "planning.title",
+        description: "planning.description",
         illustration: null,
         actions: [
             {
                 id: "start-mission",
-                label: "Start mission"
+                label: "action.startMission"
             },
             {
                 id: "inventory",
-                label: "Inventory",
+                label: "action.inventory",
                 disabled: true
             },
             {
                 id: "career",
-                label: "Criminal career",
+                label: "action.career",
                 disabled: true
             },
             {
                 id: "settings",
-                label: "Settings",
-                disabled: true
+                label: "action.settings"
             }
         ]
     },
 
     [SCREENS.EXECUTION]: {
-        title: "Execution",
-        description: "The mission is in progress.",
+        title: "execution.title",
+        description: "execution.description",
         illustration: null,
         actions: [
             {
                 id: "finish-mission",
-                label: "Finish mission"
+                label: "action.finishMission"
             }
         ]
     },
 
     [SCREENS.RESOLUTION]: {
-        title: "Resolution",
-        description: "Face the consequences of your actions.",
+        title: "resolution.title",
+        description: "resolution.description",
         illustration: null,
         actions: [
             {
                 id: "continue",
-                label: "Continue"
+                label: "action.continue"
             }
         ]
     }

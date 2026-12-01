@@ -1,16 +1,20 @@
+import { t, getLanguage } from "../i18n/i18n.js";
+
 export function renderHUD(container, state) {
     const { player, career } = state;
 
     const money = document.createElement("span");
     money.className = "hud-money";
-    money.textContent = `$${player.money.toLocaleString("en-US")}`;
+    money.textContent = `$${player.money.toLocaleString(
+        getLanguage()
+    )}`;
 
     const wanted = document.createElement("div");
     wanted.className = "hud-wanted";
 
     wanted.setAttribute(
         "aria-label",
-        `Wanted level: ${player.wantedLevel} of 5`
+        t("hud.wanted", { level: player.wantedLevel })
     );
 
     for (let i = 1; i <= 5; i++) {
@@ -35,7 +39,7 @@ export function renderHUD(container, state) {
     careerLabel.className = "career-label";
 
     const label = document.createElement("span");
-    label.textContent = "Criminal career";
+    label.textContent = t("hud.career");
 
     const value = document.createElement("span");
     value.textContent = `${career.notoriety}%`;
@@ -46,7 +50,10 @@ export function renderHUD(container, state) {
     progress.className = "career-progress";
     progress.max = 100;
     progress.value = career.notoriety;
-    progress.setAttribute("aria-label", "Criminal career");
+    progress.setAttribute(
+        "aria-label",
+        t("hud.career")
+    );
 
     container.replaceChildren(top, careerLabel, progress);
 }

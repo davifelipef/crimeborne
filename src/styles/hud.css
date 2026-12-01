@@ -16,7 +16,7 @@
 }
 
 .wanted-star {
-    color: var(--color-border);
+    color: var(--color-wanted-inactive);
     font-size: 1.5rem;
 }
 

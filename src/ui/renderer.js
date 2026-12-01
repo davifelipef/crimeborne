@@ -1,6 +1,7 @@
 import { SCREEN_DEFINITIONS } from "../data/screens.js";
 import { renderHUD } from "./hud.js";
 import { renderCards } from "./cards.js";
+import { t } from "../i18n/i18n.js";
 
 export class Renderer {
     #elements;
@@ -41,10 +42,12 @@ export class Renderer {
 
     #renderInfo(screen) {
         const title = document.createElement("h1");
-        title.textContent = screen.title;
+        title.textContent = t(screen.title);
 
         const description = document.createElement("p");
-        description.textContent = screen.description ?? "";
+        description.textContent = screen.description
+            ? t(screen.description)
+            : "";
 
         this.#elements.info.replaceChildren(title, description);
     }
@@ -62,7 +65,9 @@ export class Renderer {
         const image = document.createElement("img");
 
         image.src = screen.illustration;
-        image.alt = screen.illustrationAlt ?? "";
+        image.alt = screen.illustrationAlt
+            ? t(screen.illustrationAlt)
+            : "";
 
         container.append(image);
     }

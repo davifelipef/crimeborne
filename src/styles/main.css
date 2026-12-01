@@ -1,24 +1,12 @@
-@import "./layout.css";
-@import "./cards.css";
-@import "./effects.css";
+@import "./themes.css";
 @import "./layout.css";
 @import "./hud.css";
 @import "./cards.css";
 @import "./effects.css";
+@import "./settings.css";
 
 :root {
     font-family: Arial, Helvetica, sans-serif;
-
-    color-scheme: dark;
-
-    --color-background: #141414;
-    --color-surface: #202020;
-    --color-border: #353535;
-    --color-text: #f0f0f0;
-    --color-muted: #999999;
-    --color-success: #65b87a;
-    --color-warning: #e5b94c;
-    --color-danger: #d94b4b;
 
     --spacing-sm: 8px;
     --spacing-md: 16px;
@@ -37,11 +25,25 @@ body {
     color: var(--color-text);
 }
 
-button {
+button,
+select {
     font: inherit;
     color: inherit;
 }
 
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
 [hidden] {
     display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
 }
