@@ -27,6 +27,20 @@ export const VIEW_DEFINITIONS = {
         ]
     },
 
+    inventory: {
+        screen: SCREENS.PLANNING,
+        title: "inventory.title",
+        description: "inventory.description",
+        illustration: null,
+        content: "inventory",
+        actions: [
+            {
+                id: ACTIONS.BACK,
+                label: "action.back"
+            }
+        ]
+    },
+
     vehicles: {
         screen: SCREENS.EXPLORATION,
         title: "vehicles.title",

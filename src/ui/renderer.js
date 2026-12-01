@@ -2,6 +2,7 @@ import { SCREEN_DEFINITIONS } from "../data/screens.js";
 import { renderHUD } from "./hud.js";
 import { renderCards } from "./cards.js";
 import { t } from "../i18n/i18n.js";
+import { renderContent } from "./content.js";
 
 export class Renderer {
     #elements;
@@ -31,7 +32,11 @@ export class Renderer {
         this.#renderInfo(definition);
         this.#renderIllustration(definition);
 
-        this.#elements.indicators.replaceChildren();
+        renderContent(
+            this.#elements.indicators,
+            definition.content,
+            state
+        );
 
         renderCards(
             this.#elements.actions,

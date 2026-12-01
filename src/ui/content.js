@@ -1,0 +1,21 @@
+import { renderInventory } from "./inventory.js";
+
+const CONTENT_RENDERERS = Object.freeze({
+    inventory: (container, state) => {
+        renderInventory(container, state.player.inventory);
+    }
+});
+
+export function renderContent(container, contentId, state) {
+    container.replaceChildren();
+
+    if (!contentId) {
+        return;
+    }
+
+    if (!Object.hasOwn(CONTENT_RENDERERS, contentId)) {
+        throw new Error(`Unknown content: ${contentId}`);
+    }
+
+    CONTENT_RENDERERS[contentId](container, state);
+}

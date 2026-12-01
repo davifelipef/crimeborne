@@ -4,6 +4,7 @@
 @import "./cards.css";
 @import "./effects.css";
 @import "./settings.css";
+@import "./inventory.css";
 
 :root {
     font-family: Arial, Helvetica, sans-serif;

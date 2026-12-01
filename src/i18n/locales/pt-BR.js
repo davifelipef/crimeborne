@@ -45,4 +45,11 @@ export default {
     "shop.mechanic": "Oficina mecânica",
 
     "common.comingSoon": "Disponível em breve.",
+
+    "inventory.title": "Inventário",
+    "inventory.description": "Seus itens e equipamentos.",
+    "inventory.empty": "Seu inventário está vazio.",
+
+    "item.pistol.name": "Pistola",
+    "item.pistol.description": "Arma básica do personagem.",
 };

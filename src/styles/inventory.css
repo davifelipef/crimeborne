@@ -1,0 +1,41 @@
+.inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.inventory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.inventory-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.inventory-item-description {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.inventory-item-quantity {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-weight: bold;
+}
+
+.inventory-empty {
+    color: var(--color-muted);
+}

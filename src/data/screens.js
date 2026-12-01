@@ -22,9 +22,8 @@ export const SCREEN_DEFINITIONS = {
                 label: "action.explore"
             },
             {
-                id: ACTIONS.INVENTORY,
-                label: "action.inventory",
-                disabled: true
+                id: "view:inventory",
+                label: "action.inventory"
             },
             {
                 id: ACTIONS.SETTINGS,
