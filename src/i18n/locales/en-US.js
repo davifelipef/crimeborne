@@ -86,4 +86,14 @@ export default {
     "mission.outcome.timeout": "Time expired",
 
     "action.moreOptions": "More options",
+
+    "police.arrival.title": "Police arrival",
+    "police.arrival.description": "The police have arrived. What do you do?",
+
+    "action.confrontPolice": "Confront the police",
+    "action.attemptEscape": "Attempt to escape",
+    "action.negotiate": "Negotiate",
+    "action.surrender": "Surrender",
+
+    "mission.outcome.arrested": "You have been arrested",
 };

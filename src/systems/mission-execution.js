@@ -1,17 +1,34 @@
 import { getCrimeDefinition } from "./missions.js";
 import { changeWantedLevel } from "./wanted.js";
+import {
+    SHARED_MISSION_STEPS
+} from "../data/mission-steps.js";
 
 export function getCurrentStep(mission) {
     const crime = getCrimeDefinition(mission.crimeId);
 
-    if (!Object.hasOwn(crime.steps, mission.step)) {
-        throw new Error(`Unknown step: ${mission.step}`);
+    if (Object.hasOwn(crime.steps, mission.step)) {
+        return crime.steps[mission.step];
     }
 
-    return crime.steps[mission.step];
+    if (
+        Object.hasOwn(
+            SHARED_MISSION_STEPS,
+            mission.step
+        )
+    ) {
+        return SHARED_MISSION_STEPS[mission.step];
+    }
+
+    throw new Error(`Unknown step: ${mission.step}`);
 }
 
 export function isChoiceAvailable(mission, choice) {
+
+    if (choice.disabled) {
+        return false;
+    }
+    
     if (choice.repeatable === false) {
         const alreadyExecuted = mission.choices.some(
             entry => entry.choiceId === choice.id

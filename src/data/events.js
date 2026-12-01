@@ -8,6 +8,9 @@ export const EVENTS = Object.freeze({
     MISSION_FINISHED: "mission:finished",
     MISSION_CHOICE_MADE: "mission:choice-made",
 
+    POLICE_ALERTED: "police:alerted",
+    POLICE_ARRIVED: "police:arrived",
+
     TIMER_STARTED: "timer:started",
     TIMER_TICK: "timer:tick",
     TIMER_COMPLETED: "timer:completed",

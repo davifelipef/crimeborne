@@ -8,6 +8,9 @@ export function createMissionState() {
         choices: [],
         flags: {},
 
+        policeAlerted: false,
+        policeArrived: false,
+
         loot: {
             money: 0,
             items: []

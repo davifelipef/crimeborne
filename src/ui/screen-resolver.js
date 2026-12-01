@@ -31,7 +31,7 @@ const DYNAMIC_DEFINITIONS = Object.freeze({
 
         return {
             ...definition,
-            title: crime.name,
+            title: step.title ?? crime.name,
             description: step.description,
 
             actions: step.choices.map(choice => ({

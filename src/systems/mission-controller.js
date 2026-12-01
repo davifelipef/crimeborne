@@ -11,7 +11,13 @@ import {
     applyMissionChoice
 } from "./mission-execution.js";
 
-export const MISSION_TIMER_ID = "mission";
+import {
+    MISSION_TIMER_ID,
+    alertPolice,
+    arrivePolice
+} from "./police.js";
+
+export { MISSION_TIMER_ID };
 
 export function startMission(engine) {
     const state = engine.getState();
@@ -39,19 +45,17 @@ export function startMission(engine) {
             crime.initialFlags ?? {}
         );
 
+        state.mission.policeAlerted = false;
+        state.mission.policeArrived = false;
+
         state.mission.timer = {
             duration: crime.duration,
-            startedAt: Date.now(),
-            active: true
+            startedAt: null,
+            active: false
         };
     });
 
     engine.transitionTo(SCREENS.EXECUTION);
-
-    engine.startTimer(
-        MISSION_TIMER_ID,
-        crime.duration
-    );
 
     engine.emit(EVENTS.MISSION_STARTED, {
         crimeId
@@ -94,11 +98,13 @@ export function executeMissionChoice(engine, choiceId) {
         throw new Error("No active mission.");
     }
 
-    const timer = engine.getTimer(MISSION_TIMER_ID);
+    if (state.mission.timer.active) {
+        const timer = engine.getTimer(MISSION_TIMER_ID);
 
-    if (!timer || timer.remaining === 0) {
-        finishMission(engine, "timeout");
-        return;
+        if (!timer || timer.remaining === 0) {
+            arrivePolice(engine);
+            return;
+        }
     }
 
     const choice = getMissionChoice(
@@ -116,6 +122,10 @@ export function executeMissionChoice(engine, choiceId) {
         choiceId
     });
 
+    if (choice.effects?.alertPolice) {
+        alertPolice(engine);
+    }
+
     if (choice.outcome) {
         finishMission(engine, choice.outcome);
     }
@@ -124,7 +134,7 @@ export function executeMissionChoice(engine, choiceId) {
 export function registerMissionEvents(engine) {
     engine.on(EVENTS.TIMER_COMPLETED, timer => {
         if (timer.id === MISSION_TIMER_ID) {
-            finishMission(engine, "timeout");
+            arrivePolice(engine);
         }
     });
 }

@@ -30,7 +30,8 @@ export const STORE_ROBBERY = Object.freeze({
                     next: "progress",
                     effects: {
                         wanted: 1,
-                        rewardFraction: 0.5
+                        rewardFraction: 0.5,
+                        alertPolice: true
                     }
                 },
                 {

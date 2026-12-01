@@ -6,7 +6,7 @@ export function renderEffects(state) {
     const policeAlert =
         state.screen === SCREENS.EXECUTION &&
         state.mission.stage === "execution" &&
-        state.player.wantedLevel > 0;
+        state.mission.policeArrived;
 
     overlay.classList.toggle(
         "police-alert",
