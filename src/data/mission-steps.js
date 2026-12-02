@@ -1,3 +1,5 @@
+import { OUTCOMES } from "./outcomes.js";
+
 export const SHARED_MISSION_STEPS = Object.freeze({
     "police-arrival": {
         title: "police.arrival.title",
@@ -7,12 +9,12 @@ export const SHARED_MISSION_STEPS = Object.freeze({
             {
                 id: "confront-police",
                 label: "action.confrontPolice",
-                disabled: true
+                next: "confrontation"
             },
             {
                 id: "attempt-escape",
                 label: "action.attemptEscape",
-                disabled: true
+                next: "escape"
             },
             {
                 id: "negotiate",
@@ -22,7 +24,38 @@ export const SHARED_MISSION_STEPS = Object.freeze({
             {
                 id: "surrender",
                 label: "action.surrender",
-                outcome: "arrested"
+                outcome: OUTCOMES.ARRESTED
+            }
+        ]
+    },
+
+    escape: {
+        title: "escape.title",
+        description: "escape.description",
+
+        choices: [
+            {
+                id: "resolve-escape",
+                label: "action.resolveEscape",
+                outcome: OUTCOMES.SUCCESS
+            }
+        ]
+    },
+
+    confrontation: {
+        title: "confrontation.title",
+        description: "confrontation.description",
+
+        choices: [
+            {
+                id: "last-chance",
+                label: "action.attemptEscape",
+                next: "escape"
+            },
+            {
+                id: "continue-confrontation",
+                label: "action.continueConfrontation",
+                outcomeResolver: "confrontation"
             }
         ]
     }

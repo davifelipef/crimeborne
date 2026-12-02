@@ -96,4 +96,15 @@ export default {
     "action.surrender": "Surrender",
 
     "mission.outcome.arrested": "You have been arrested",
+
+    "escape.title": "Escape",
+    "escape.description": "You have initiated an escape attempt.",
+
+    "confrontation.title": "Confrontation",
+    "confrontation.description": "The confrontation has begun. This is your last chance to escape.",
+
+    "action.resolveEscape": "Complete escape",
+    "action.continueConfrontation": "Continue confrontation",
+
+    "mission.outcome.dead": "You died",
 };

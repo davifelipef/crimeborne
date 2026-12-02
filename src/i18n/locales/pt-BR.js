@@ -96,4 +96,15 @@ export default {
     "action.surrender": "Render-se",
 
     "mission.outcome.arrested": "Você foi preso",
+
+    "escape.title": "Fuga",
+    "escape.description": "Você iniciou uma tentativa de fuga.",
+
+    "confrontation.title": "Confronto",
+    "confrontation.description": "O confronto começou. Esta é sua última oportunidade de fugir.",
+
+    "action.resolveEscape": "Concluir fuga",
+    "action.continueConfrontation": "Continuar confronto",
+
+    "mission.outcome.dead": "Você morreu",
 };

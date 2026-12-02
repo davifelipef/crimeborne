@@ -1,5 +1,6 @@
 import { EVENTS } from "../data/events.js";
 import { SCREENS } from "../data/screens.js";
+import { resolveOutcome } from "./outcome-resolver.js";
 
 import {
     getCrimeDefinition,
@@ -126,8 +127,13 @@ export function executeMissionChoice(engine, choiceId) {
         alertPolice(engine);
     }
 
-    if (choice.outcome) {
-        finishMission(engine, choice.outcome);
+    const outcome = resolveOutcome(
+        engine.getState(),
+        choice
+    );
+
+    if (outcome) {
+        finishMission(engine, outcome);
     }
 }
 
