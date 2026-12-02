@@ -3,6 +3,7 @@ import "./styles/main.css";
 import { GameEngine } from "./core/engine.js";
 import { EVENTS } from "./data/events.js";
 import { registerGameActions } from "./systems/game-actions.js";
+import { registerPWA } from "./systems/pwa.js";
 
 import { Renderer } from "./ui/renderer.js";
 import { Settings } from "./ui/settings.js";
@@ -95,7 +96,7 @@ if (import.meta.env.DEV) {
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
         try {
-            await navigator.serviceWorker.register("./sw.js");
+            registerPWA();
         } catch (error) {
             console.error(
                 "Service Worker registration failed:",
