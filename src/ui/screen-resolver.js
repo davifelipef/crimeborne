@@ -10,7 +10,8 @@ import {
 
 import {
     getCurrentStep,
-    isChoiceAvailable
+    isChoiceAvailable,
+    isChoiceVisible
 } from "../systems/mission-execution.js";
 
 const DYNAMIC_DEFINITIONS = Object.freeze({
@@ -34,14 +35,14 @@ const DYNAMIC_DEFINITIONS = Object.freeze({
             title: step.title ?? crime.name,
             description: step.description,
 
-            actions: step.choices.map(choice => ({
+            actions: step.choices
+            .filter(choice => isChoiceVisible(state.mission, choice))
+            .map(choice => ({
                 id: ACTIONS.MISSION_CHOICE,
                 label: choice.label,
-
                 payload: {
                     choiceId: choice.id
                 },
-
                 disabled: !isChoiceAvailable(
                     state.mission,
                     choice

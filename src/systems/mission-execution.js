@@ -25,6 +25,10 @@ export function getCurrentStep(mission) {
 
 export function isChoiceAvailable(mission, choice) {
 
+    if (!isChoiceVisible(mission, choice)) {
+        return false;
+    }
+
     if (choice.disabled) {
         return false;
     }
@@ -100,4 +104,12 @@ export function applyMissionChoice(state, choice) {
     if (choice.next) {
         state.mission.step = choice.next;
     }
+}
+
+export function isChoiceVisible(mission, choice) {
+    const conditions = choice.visibility ?? {};
+
+    return Object.entries(conditions).every(
+        ([key, value]) => mission.flags[key] === value
+    );
 }

@@ -4,6 +4,10 @@ export const STORE_ROBBERY = Object.freeze({
     name: "crime.storeRobbery.name",
     description: "crime.storeRobbery.description",
 
+    initialFlags: {
+        civiliansPresent: true
+    },
+
     requirements: Object.freeze([
         Object.freeze({
             itemId: "pistol",

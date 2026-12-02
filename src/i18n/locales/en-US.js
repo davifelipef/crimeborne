@@ -107,4 +107,10 @@ export default {
     "action.continueConfrontation": "Continue confrontation",
 
     "mission.outcome.dead": "You died",
+
+    "negotiation.title": "Negotiation",
+    "negotiation.description": "A negotiation is underway. Decide how to resolve the situation.",
+
+    "action.acceptAgreement": "Accept agreement",
+    "action.endNegotiation": "End negotiation",
 };

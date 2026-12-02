@@ -19,7 +19,10 @@ export const SHARED_MISSION_STEPS = Object.freeze({
             {
                 id: "negotiate",
                 label: "action.negotiate",
-                disabled: true
+                visibility: {
+                    civiliansPresent: true
+                },
+                next: "negotiation"
             },
             {
                 id: "surrender",
@@ -56,6 +59,24 @@ export const SHARED_MISSION_STEPS = Object.freeze({
                 id: "continue-confrontation",
                 label: "action.continueConfrontation",
                 outcomeResolver: "confrontation"
+            }
+        ]
+    },
+
+    negotiation: {
+        title: "negotiation.title",
+        description: "negotiation.description",
+
+        choices: [
+            {
+                id: "accept-agreement",
+                label: "action.acceptAgreement",
+                outcome: OUTCOMES.ARRESTED
+            },
+            {
+                id: "end-negotiation",
+                label: "action.endNegotiation",
+                next: "confrontation"
             }
         ]
     }
