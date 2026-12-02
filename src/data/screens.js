@@ -70,6 +70,7 @@ export const SCREEN_DEFINITIONS = {
         description: "resolution.description",
         content: "mission-resolution",
         illustration: null,
+        dynamic: "mission-resolution",
         actions: [
             {
                 id: ACTIONS.CONTINUE,

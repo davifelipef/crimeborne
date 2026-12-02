@@ -10,6 +10,8 @@ import {
     registerMissionEvents
 } from "./mission-controller.js";
 
+import { OUTCOMES } from "../data/outcomes.js";
+
 export function registerGameActions(engine) {
     registerMissionEvents(engine);
 
@@ -44,24 +46,25 @@ export function registerGameActions(engine) {
         }
     );
 
-    engine.registerAction(
-        ACTIONS.CONTINUE,
-        () => {
-            if (
-                engine.getState().screen !==
-                SCREENS.RESOLUTION
-            ) {
-                throw new Error("Invalid screen.");
-            }
+    engine.registerAction(ACTIONS.CONTINUE, () => {
+        const state = engine.getState();
 
-            engine.updateState(state => {
-                state.mission = createMissionState();
-                state.player.wantedLevel = 0;
-            });
-
-            engine.transitionTo(SCREENS.PLANNING);
+        if (state.screen !== SCREENS.RESOLUTION) {
+            throw new Error("No mission to conclude.");
         }
-    );
+
+        if (state.mission.outcome === OUTCOMES.DEAD) {
+            engine.reset();
+            return;
+        }
+
+        engine.updateState(state => {
+            state.mission = createMissionState();
+            state.player.wantedLevel = 0;
+        });
+
+        engine.transitionTo(SCREENS.PLANNING);
+    });
 
     engine.registerAction(
         ACTIONS.EXPLORE,

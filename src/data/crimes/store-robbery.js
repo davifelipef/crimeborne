@@ -17,10 +17,6 @@ export const STORE_ROBBERY = Object.freeze({
 
     duration: 30,
 
-    reward: Object.freeze({
-        money: 250
-    }),
-
     initialStep: "arrival",
 
     steps: {
@@ -31,10 +27,11 @@ export const STORE_ROBBERY = Object.freeze({
                 {
                     id: "advance",
                     label: "action.advance",
+                    repeatable: false,
                     next: "progress",
                     effects: {
                         wanted: 1,
-                        rewardFraction: 0.5,
+                        money: 125,
                         alertPolice: true
                     }
                 },
@@ -53,10 +50,11 @@ export const STORE_ROBBERY = Object.freeze({
                 {
                     id: "complete-objective",
                     label: "action.completeObjective",
+                    repeatable: false,
                     next: "completed",
                     effects: {
                         wanted: 1,
-                        rewardFraction: 0.5
+                        money: 125
                     }
                 },
                 {

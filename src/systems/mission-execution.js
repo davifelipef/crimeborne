@@ -69,9 +69,6 @@ export function getMissionChoice(mission, choiceId) {
 }
 
 export function applyMissionChoice(state, choice) {
-    const crime = getCrimeDefinition(
-        state.mission.crimeId
-    );
 
     const effects = choice.effects ?? {};
 
@@ -95,10 +92,15 @@ export function applyMissionChoice(state, choice) {
         );
     }
 
-    if (effects.rewardFraction !== undefined) {
-        state.mission.loot.money += Math.floor(
-            crime.reward.money * effects.rewardFraction
-        );
+    if (effects.money !== undefined) {
+        if (
+            !Number.isSafeInteger(effects.money) ||
+            effects.money < 0
+        ) {
+            throw new Error("Invalid monetary reward.");
+        }
+
+        state.mission.loot.money += effects.money;
     }
 
     if (choice.next) {

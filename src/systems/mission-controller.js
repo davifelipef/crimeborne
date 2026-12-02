@@ -18,6 +18,8 @@ import {
     arrivePolice
 } from "./police.js";
 
+import { applySettlement } from "./rewards.js";
+
 export { MISSION_TIMER_ID };
 
 export function startMission(engine) {
@@ -68,7 +70,8 @@ export function finishMission(engine, outcome) {
 
     if (
         state.screen !== SCREENS.EXECUTION ||
-        state.mission.stage !== "execution"
+        state.mission.stage !== "execution" ||
+        state.mission.settlement !== null
     ) {
         return;
     }
@@ -79,6 +82,10 @@ export function finishMission(engine, outcome) {
         state.mission.stage = "resolution";
         state.mission.timer.active = false;
         state.mission.outcome = outcome;
+
+        applySettlement(state, outcome);
+
+        state.player.wantedLevel = 0;
     });
 
     engine.transitionTo(SCREENS.RESOLUTION);

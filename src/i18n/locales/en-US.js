@@ -113,4 +113,11 @@ export default {
 
     "action.acceptAgreement": "Accept agreement",
     "action.endNegotiation": "End negotiation",
+
+    "mission.collected": "Collected loot",
+    "mission.retained": "Retained loot",
+    "mission.lost": "Lost loot",
+    "mission.previousMoneyLost": "Lost wealth",
+    "mission.finalBalance": "Final balance",
+    "action.newGame": "New game",
 };

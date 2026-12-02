@@ -1,0 +1,28 @@
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.result-row span {
+    color: var(--color-muted);
+}
+
+.result-row strong {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.result-positive {
+    color: var(--color-success);
+}
+
+.result-negative {
+    color: var(--color-danger);
+}
+
+.result-total {
+    color: var(--color-success);
+    font-size: 1.25rem;
+}

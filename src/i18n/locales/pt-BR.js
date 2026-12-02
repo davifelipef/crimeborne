@@ -113,4 +113,11 @@ export default {
 
     "action.acceptAgreement": "Aceitar acordo",
     "action.endNegotiation": "Encerrar negociação",
+
+    "mission.collected": "Espólio obtido",
+    "mission.retained": "Espólio recebido",
+    "mission.lost": "Espólio perdido",
+    "mission.previousMoneyLost": "Patrimônio perdido",
+    "mission.finalBalance": "Saldo final",
+    "action.newGame": "Nova partida",
 };

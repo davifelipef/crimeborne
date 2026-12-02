@@ -14,6 +14,8 @@ import {
     isChoiceVisible
 } from "../systems/mission-execution.js";
 
+import { OUTCOMES } from "../data/outcomes.js";
+
 const DYNAMIC_DEFINITIONS = Object.freeze({
     "mission-execution": (definition, state) => {
         if (state.mission.stage !== "execution") {
@@ -49,7 +51,21 @@ const DYNAMIC_DEFINITIONS = Object.freeze({
                 )
             }))
         };
-    }
+    },
+
+    "mission-resolution": (definition, state) => ({
+        ...definition,
+
+        actions: definition.actions.map(action => ({
+            ...action,
+
+            label:
+                action.id === ACTIONS.CONTINUE &&
+                state.mission.outcome === OUTCOMES.DEAD
+                    ? "action.newGame"
+                    : action.label
+        }))
+    })
 });
 
 export function resolveScreen(state, view = null) {
