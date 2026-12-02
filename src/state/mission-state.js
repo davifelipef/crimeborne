@@ -25,6 +25,7 @@ export function createMissionState() {
         },
 
         outcome: null,
-        settlement: null
+        settlement: null,
+        recorded: false
     };
 }

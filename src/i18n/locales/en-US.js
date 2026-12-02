@@ -122,4 +122,23 @@ export default {
     "action.newGame": "New game",
 
     "mission.notorietyGained": "Criminal profile change",
+
+    "career.open": "View criminal career",
+    "career.statistics": "Statistics",
+    "career.finances": "Finances",
+    "career.history": "Mission history",
+
+    "career.totalCrimes": "Total missions",
+    "career.successfulCrimes": "Successful missions",
+    "career.failedCrimes": "Failed missions",
+    "career.abandonedCrimes": "Abandoned missions",
+
+    "career.arrests": "Arrests",
+    "career.successRate": "Success rate",
+
+    "career.totalLootCollected": "Total collected loot",
+    "career.totalLootRetained": "Total retained loot",
+    "career.totalLootLost": "Total lost loot",
+
+    "career.emptyHistory": "No missions recorded.",
 };

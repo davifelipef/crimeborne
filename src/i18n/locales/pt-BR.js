@@ -122,4 +122,23 @@ export default {
     "action.newGame": "Nova partida",
 
     "mission.notorietyGained": "Variação do perfil criminal",
+
+    "career.open": "Consultar carreira criminal",
+    "career.statistics": "Estatísticas",
+    "career.finances": "Finanças",
+    "career.history": "Histórico de missões",
+
+    "career.totalCrimes": "Total de missões",
+    "career.successfulCrimes": "Missões bem-sucedidas",
+    "career.failedCrimes": "Missões malsucedidas",
+    "career.abandonedCrimes": "Missões abandonadas",
+
+    "career.arrests": "Prisões",
+    "career.successRate": "Taxa de sucesso",
+
+    "career.totalLootCollected": "Espólio total obtido",
+    "career.totalLootRetained": "Espólio total recebido",
+    "career.totalLootLost": "Espólio total perdido",
+
+    "career.emptyHistory": "Nenhuma missão registrada.",
 };

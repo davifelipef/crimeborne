@@ -1,6 +1,7 @@
 import { EVENTS } from "../data/events.js";
 import { SCREENS } from "../data/screens.js";
 import { resolveOutcome } from "./outcome-resolver.js";
+import { recordMission } from "./career.js";
 
 import {
     getCrimeDefinition,
@@ -84,6 +85,8 @@ export function finishMission(engine, outcome) {
         state.mission.outcome = outcome;
 
         applySettlement(state, outcome);
+
+        recordMission(state);
 
         state.player.wantedLevel = 0;
     });

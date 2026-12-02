@@ -1,0 +1,151 @@
+.hud-career-button {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    width: 100%;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+
+    color: inherit;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.hud-career-button:not(:disabled):hover {
+    opacity: 0.8;
+}
+
+.hud-career-button:disabled {
+    cursor: default;
+}
+
+#career-dialog {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    max-height: 85dvh;
+
+    padding: var(--spacing-lg);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    overflow-y: auto;
+}
+
+#career-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#career-dialog h2 {
+    margin: 0 0 var(--spacing-lg);
+}
+
+.career-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.career-content h3 {
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 1rem;
+}
+
+.career-content h3:first-child {
+    margin-top: 0;
+}
+
+.career-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    font-size: 0.875rem;
+}
+
+.career-stat span {
+    color: var(--color-muted);
+}
+
+.career-stat strong {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.career-history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.career-history-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-md);
+
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.career-history-outcome {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.career-history-outcome[data-outcome="success"] {
+    color: var(--color-success);
+}
+
+.career-history-outcome[data-outcome="arrested"] {
+    color: var(--color-warning);
+}
+
+.career-history-outcome[data-outcome="dead"] {
+    color: var(--color-danger);
+}
+
+.career-history-date {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+.career-close {
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-sm);
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    cursor: pointer;
+}
+
+.career-close:hover {
+    background: var(--color-surface-hover);
+}

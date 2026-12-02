@@ -12,8 +12,9 @@ export class Renderer {
     #elements;
     #onAction;
     #pagination = new PaginationManager();
+    #onCareerClick;
 
-    constructor(onAction) {
+    constructor(onAction, onCareerClick) {
         this.#onAction = onAction;
 
         this.#elements = {
@@ -23,6 +24,8 @@ export class Renderer {
             indicators: document.querySelector("#indicators"),
             actions: document.querySelector("#actions")
         };
+
+        this.#onCareerClick = onCareerClick;
     }
 
     updateTimer(timer) {
@@ -43,7 +46,11 @@ export class Renderer {
     render(state, view = null, context = {}) {
         const definition = resolveScreen(state, view);
 
-        renderHUD(this.#elements.hud, state);
+        renderHUD(
+            this.#elements.hud,
+            state,
+            this.#onCareerClick
+        );
 
         this.#renderInfo(definition);
         this.#renderIllustration(definition);

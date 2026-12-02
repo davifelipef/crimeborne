@@ -1,6 +1,6 @@
 import { t, getLanguage } from "../i18n/i18n.js";
 
-export function renderHUD(container, state) {
+export function renderHUD(container, state, onCareerClick) {
     const { player, career } = state;
 
     const money = document.createElement("span");
@@ -50,10 +50,35 @@ export function renderHUD(container, state) {
     progress.className = "career-progress";
     progress.max = 100;
     progress.value = career.notoriety;
+
     progress.setAttribute(
         "aria-label",
         t("hud.career")
     );
 
-    container.replaceChildren(top, careerLabel, progress);
+    const careerButton = document.createElement("button");
+
+    careerButton.type = "button";
+    careerButton.className = "hud-career-button";
+
+    careerButton.setAttribute(
+        "aria-label",
+        t("career.open")
+    );
+
+    careerButton.disabled =
+        state.screen !== "planning" &&
+        state.screen !== "exploration";
+
+    careerButton.addEventListener("click", onCareerClick);
+
+    careerButton.append(
+        careerLabel,
+        progress
+    );
+
+    container.replaceChildren(
+        top,
+        careerButton
+    );
 }

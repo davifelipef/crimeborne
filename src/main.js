@@ -22,6 +22,8 @@ import {
     MISSION_TIMER_ID
 } from "./systems/mission-controller.js";
 
+import { Career } from "./ui/career.js";
+
 const preferences = loadPreferences();
 
 setLanguage(preferences.language);
@@ -31,6 +33,8 @@ const engine = new GameEngine();
 const navigation = new NavigationManager();
 
 registerGameActions(engine);
+
+const career = new Career(engine);
 
 function render() {
     renderer.render(
@@ -60,7 +64,10 @@ const handleUIAction = createUIActionHandler({
     previousPage: () => renderer.previousPage()
 });
 
-const renderer = new Renderer(handleUIAction);
+const renderer = new Renderer(
+    handleUIAction,
+    () => career.open()
+);
 
 engine.on(EVENTS.SCREEN_CHANGED, () => {
     navigation.reset();
