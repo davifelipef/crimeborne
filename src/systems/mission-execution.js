@@ -1,8 +1,11 @@
 import { getCrimeDefinition } from "./missions.js";
 import { changeWantedLevel } from "./wanted.js";
+
 import {
     SHARED_MISSION_STEPS
 } from "../data/mission-steps.js";
+
+import { changeNotoriety } from "./career.js";
 
 export function getCurrentStep(mission) {
     const crime = getCrimeDefinition(mission.crimeId);
@@ -69,7 +72,6 @@ export function getMissionChoice(mission, choiceId) {
 }
 
 export function applyMissionChoice(state, choice) {
-
     const effects = choice.effects ?? {};
 
     state.mission.choices.push({
@@ -90,6 +92,18 @@ export function applyMissionChoice(state, choice) {
             state.player.wantedLevel,
             effects.wanted
         );
+    }
+
+    if (effects.notoriety !== undefined) {
+        const previousNotoriety = state.career.notoriety;
+
+        state.career.notoriety = changeNotoriety(
+            previousNotoriety,
+            effects.notoriety
+        );
+
+        state.mission.notorietyGained +=
+            state.career.notoriety - previousNotoriety;
     }
 
     if (effects.money !== undefined) {

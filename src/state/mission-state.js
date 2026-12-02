@@ -11,6 +11,8 @@ export function createMissionState() {
         policeAlerted: false,
         policeArrived: false,
 
+        notorietyGained: 0,
+
         loot: {
             money: 0,
             items: []

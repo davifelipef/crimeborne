@@ -76,5 +76,15 @@ export function renderMissionResolution(container, state) {
         )
     );
 
+    const notorietyGained = state.mission.notorietyGained;
+
+    panel.append(
+        createResultRow(
+            "mission.notorietyGained",
+            `${notorietyGained > 0 ? "+" : ""}${notorietyGained}%`,
+            "result-notoriety"
+        )
+    );
+
     container.replaceChildren(panel);
 }

@@ -120,4 +120,6 @@ export default {
     "mission.previousMoneyLost": "Patrimônio perdido",
     "mission.finalBalance": "Saldo final",
     "action.newGame": "Nova partida",
+
+    "mission.notorietyGained": "Variação do perfil criminal",
 };

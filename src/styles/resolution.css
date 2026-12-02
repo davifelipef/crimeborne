@@ -26,3 +26,7 @@
     color: var(--color-success);
     font-size: 1.25rem;
 }
+
+.result-notoriety {
+    color: var(--color-danger);
+}

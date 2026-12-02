@@ -32,6 +32,7 @@ export const STORE_ROBBERY = Object.freeze({
                     effects: {
                         wanted: 1,
                         money: 125,
+                        notoriety: 1,
                         alertPolice: true
                     }
                 },
@@ -54,7 +55,8 @@ export const STORE_ROBBERY = Object.freeze({
                     next: "completed",
                     effects: {
                         wanted: 1,
-                        money: 125
+                        money: 125,
+                        notoriety: 2
                     }
                 },
                 {

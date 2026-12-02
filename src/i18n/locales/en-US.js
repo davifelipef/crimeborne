@@ -120,4 +120,6 @@ export default {
     "mission.previousMoneyLost": "Lost wealth",
     "mission.finalBalance": "Final balance",
     "action.newGame": "New game",
+
+    "mission.notorietyGained": "Criminal profile change",
 };
