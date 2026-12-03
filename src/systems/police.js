@@ -1,6 +1,7 @@
 import { EVENTS } from "../data/events.js";
 import { SCREENS } from "../data/screens.js";
 import { getCrimeDefinition } from "./missions.js";
+import { interruptAction } from "./action-execution.js";
 
 export const MISSION_TIMER_ID = "mission";
 
@@ -32,7 +33,8 @@ export function alertPolice(engine) {
 
     engine.startTimer(
         MISSION_TIMER_ID,
-        crime.duration
+        crime.duration,
+        1
     );
 
     engine.emit(EVENTS.POLICE_ALERTED, {
@@ -53,6 +55,8 @@ export function arrivePolice(engine) {
     ) {
         return false;
     }
+
+    interruptAction(engine);
 
     engine.cancelTimer(MISSION_TIMER_ID);
 

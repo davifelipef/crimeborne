@@ -38,3 +38,63 @@
     border-style: dashed;
     color: var(--color-muted);
 }
+
+.action-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card-label {
+    position: relative;
+    z-index: 1;
+}
+
+.action-card-fill {
+    position: absolute;
+    inset: 0;
+
+    background: var(--color-action-progress);
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    pointer-events: none;
+
+    animation: action-progress
+        var(--action-duration)
+        linear
+        var(--action-elapsed)
+        both;
+}
+
+.action-card.running:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.action-card.completed {
+    cursor: default;
+}
+
+.action-card-check {
+    color: var(--color-success);
+    font-weight: bold;
+}
+
+@keyframes action-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .action-card-fill {
+        animation: none;
+        transform: scaleX(1);
+        opacity: 0.35;
+    }
+}

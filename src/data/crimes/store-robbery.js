@@ -27,6 +27,7 @@ export const STORE_ROBBERY = Object.freeze({
                 {
                     id: "advance",
                     label: "action.advance",
+                    duration: 2,
                     repeatable: false,
                     next: "progress",
                     effects: {
@@ -51,6 +52,7 @@ export const STORE_ROBBERY = Object.freeze({
                 {
                     id: "complete-objective",
                     label: "action.completeObjective",
+                    duration: 4,
                     repeatable: false,
                     next: "completed",
                     effects: {
@@ -74,6 +76,7 @@ export const STORE_ROBBERY = Object.freeze({
                 {
                     id: "finish",
                     label: "action.finishMission",
+                    duration: 3,
                     outcome: "success"
                 }
             ]

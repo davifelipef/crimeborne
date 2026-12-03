@@ -93,6 +93,17 @@ engine.on(EVENTS.TIMER_TICK, timer => {
     }
 });
 
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        engine.synchronizeTimers();
+        render();
+    }
+});
+
+window.addEventListener("pageshow", () => {
+    engine.synchronizeTimers();
+});
+
 render();
 
 if (import.meta.env.DEV) {

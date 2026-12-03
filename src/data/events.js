@@ -3,6 +3,10 @@ export const EVENTS = Object.freeze({
     SCREEN_CHANGED: "screen:changed",
     GAME_RESET: "game:reset",
     ACTION_EXECUTED: "action:executed",
+    
+    ACTION_STARTED: "action:started",
+    ACTION_COMPLETED: "action:completed",
+    ACTION_INTERRUPTED: "action:interrupted",
 
     MISSION_STARTED: "mission:started",
     MISSION_FINISHED: "mission:finished",

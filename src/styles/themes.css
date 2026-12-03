@@ -16,6 +16,8 @@
 
     --color-wanted-inactive: #858585;
     --color-focus: #90bfff;
+
+    --color-action-progress: #526b85;
 }
 
 :root[data-theme="light"] {
@@ -32,4 +34,6 @@
     --color-danger: #b52b2b;
     --color-wanted-inactive: #888888;
     --color-focus: #245cba;
+
+    --color-action-progress: #b6cce2;
 }

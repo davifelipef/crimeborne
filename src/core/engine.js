@@ -58,8 +58,16 @@ export class GameEngine {
         return result;
     }
 
-    startTimer(timerId, duration) {
-        this.#timers.start(timerId, duration);
+    startTimer(timerId, duration, priority = 0) {
+        return this.#timers.start(
+            timerId,
+            duration,
+            priority
+        );
+    }
+
+    synchronizeTimers() {
+        this.#timers.synchronize();
     }
 
     getTimer(timerId) {

@@ -21,6 +21,13 @@ import {
 
 import { applySettlement } from "./rewards.js";
 
+import {
+    ACTION_TIMER_ID,
+    startAction,
+    completeAction,
+    interruptAction
+} from "./action-execution.js";
+
 export { MISSION_TIMER_ID };
 
 export function startMission(engine) {
@@ -77,6 +84,8 @@ export function finishMission(engine, outcome) {
         return;
     }
 
+    interruptAction(engine);
+
     engine.cancelTimer(MISSION_TIMER_ID);
 
     engine.updateState(state => {
@@ -100,22 +109,19 @@ export function finishMission(engine, outcome) {
 }
 
 export function executeMissionChoice(engine, choiceId) {
+    engine.synchronizeTimers();
+
     const state = engine.getState();
 
     if (
         state.screen !== SCREENS.EXECUTION ||
         state.mission.stage !== "execution"
     ) {
-        throw new Error("No active mission.");
+        return;
     }
 
-    if (state.mission.timer.active) {
-        const timer = engine.getTimer(MISSION_TIMER_ID);
-
-        if (!timer || timer.remaining === 0) {
-            arrivePolice(engine);
-            return;
-        }
+    if (state.mission.activeAction) {
+        return;
     }
 
     const choice = getMissionChoice(
@@ -123,14 +129,67 @@ export function executeMissionChoice(engine, choiceId) {
         choiceId
     );
 
-    engine.updateState(state => {
-        applyMissionChoice(state, choice);
+    if (choice.duration > 0) {
+        startAction(engine, choice);
+        return;
+    }
+
+    commitMissionChoice(engine, choice);
+}
+
+export function registerMissionEvents(engine) {
+    engine.on(EVENTS.TIMER_COMPLETED, timer => {
+        if (timer.id === MISSION_TIMER_ID) {
+            arrivePolice(engine);
+            return;
+        }
+
+        if (timer.id !== ACTION_TIMER_ID) {
+            return;
+        }
+
+        const state = engine.getState();
+        const action = state.mission.activeAction;
+
+        if (!action) {
+            return;
+        }
+
+        if (
+            state.screen !== SCREENS.EXECUTION ||
+            state.mission.stage !== "execution" ||
+            state.mission.step !== action.step
+        ) {
+            interruptAction(engine);
+            return;
+        }
+
+        const choice = getMissionChoice(
+            state.mission,
+            action.choiceId
+        );
+
+        commitMissionChoice(engine, choice);
     });
+}
+
+function commitMissionChoice(engine, choice) {
+    const state = engine.getState();
+
+    if (state.mission.activeAction) {
+        completeAction(engine, draft => {
+            applyMissionChoice(draft, choice);
+        });
+    } else {
+        engine.updateState(draft => {
+            applyMissionChoice(draft, choice);
+        });
+    }
 
     engine.emit(EVENTS.MISSION_CHOICE_MADE, {
         crimeId: state.mission.crimeId,
         step: state.mission.step,
-        choiceId
+        choiceId: choice.id
     });
 
     if (choice.effects?.alertPolice) {
@@ -145,12 +204,4 @@ export function executeMissionChoice(engine, choiceId) {
     if (outcome) {
         finishMission(engine, outcome);
     }
-}
-
-export function registerMissionEvents(engine) {
-    engine.on(EVENTS.TIMER_COMPLETED, timer => {
-        if (timer.id === MISSION_TIMER_ID) {
-            arrivePolice(engine);
-        }
-    });
 }

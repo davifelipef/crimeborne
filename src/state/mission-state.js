@@ -6,6 +6,7 @@ export function createMissionState() {
         locationId: null,
 
         choices: [],
+        activeAction: null,
         flags: {},
 
         policeAlerted: false,

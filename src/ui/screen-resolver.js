@@ -38,18 +38,45 @@ const DYNAMIC_DEFINITIONS = Object.freeze({
             description: step.description,
 
             actions: step.choices
-            .filter(choice => isChoiceVisible(state.mission, choice))
-            .map(choice => ({
-                id: ACTIONS.MISSION_CHOICE,
-                label: choice.label,
-                payload: {
-                    choiceId: choice.id
-                },
-                disabled: !isChoiceAvailable(
-                    state.mission,
-                    choice
-                )
-            }))
+            .filter(choice =>
+                isChoiceVisible(state.mission, choice)
+            )
+            .map(choice => {
+                const activeAction = state.mission.activeAction;
+
+                const completed =
+                    choice.repeatable === false &&
+                    state.mission.choices.some(
+                        entry => entry.choiceId === choice.id
+                    );
+
+                const running =
+                    activeAction?.choiceId === choice.id &&
+                    activeAction?.step === state.mission.step;
+
+                return {
+                    id: ACTIONS.MISSION_CHOICE,
+                    label: choice.label,
+
+                    payload: {
+                        choiceId: choice.id
+                    },
+
+                    disabled:
+                        Boolean(activeAction) ||
+                        !isChoiceAvailable(
+                            state.mission,
+                            choice
+                        ),
+
+                    completed,
+                    running,
+
+                    execution: running
+                        ? activeAction
+                        : null
+                };
+            })
         };
     },
 
