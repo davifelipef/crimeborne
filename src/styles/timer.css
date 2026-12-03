@@ -1,29 +1,60 @@
 .timer-indicator {
+    --timer-color: var(--color-warning);
+
     display: flex;
     flex-direction: column;
+    gap: 6px;
+}
+
+.timer-indicator[data-variant="danger"] {
+    --timer-color: var(--color-danger);
+}
+
+.timer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-sm);
-    padding: var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+}
+
+.timer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.timer-status {
+    color: var(--timer-color);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.timer-label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
 }
 
 .timer-value {
-    font-size: 2rem;
+    color: var(--timer-color);
+    font-size: 1.5rem;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
-    text-align: center;
+    flex-shrink: 0;
 }
 
 .timer-progress {
+    display: block;
     width: 100%;
-    height: 8px;
+    height: 4px;
+
     appearance: none;
     border: none;
-    border-radius: var(--radius);
+    border-radius: 4px;
     overflow: hidden;
+
     background: var(--color-border);
-    accent-color: var(--color-warning);
+    accent-color: var(--timer-color);
 }
 
 .timer-progress::-webkit-progress-bar {
@@ -31,9 +62,9 @@
 }
 
 .timer-progress::-webkit-progress-value {
-    background: var(--color-warning);
+    background: var(--timer-color);
 }
 
 .timer-progress::-moz-progress-bar {
-    background: var(--color-warning);
-}
+    background: var(--timer-color);
+} 

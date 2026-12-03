@@ -5,7 +5,9 @@ import { renderContent } from "./content.js";
 import { resolveActions } from "./action-availability.js";
 import { resolveScreen } from "./screen-resolver.js";
 import { renderEffects } from "./effects.js";
-import { renderTimer } from "./timer.js";
+import {
+    renderMissionTimer
+} from "./mission-execution.js";
 import { PaginationManager } from "./pagination.js";
 
 export class Renderer {
@@ -29,18 +31,15 @@ export class Renderer {
     }
 
     updateTimer(timer) {
-        const indicator = document.querySelector(
+        const container = document.querySelector(
             "#mission-timer"
         );
 
-        if (!indicator) {
+        if (!container) {
             return;
         }
 
-        renderTimer(indicator, {
-            ...timer,
-            label: t("mission.timeRemaining")
-        });
+        renderMissionTimer(container, timer);
     }
 
     render(state, view = null, context = {}) {

@@ -1,0 +1,67 @@
+.floating-feedback {
+    position: fixed;
+    z-index: 10000;
+
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+
+    font-size: 1.25rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+
+    text-shadow:
+        0 1px 2px var(--color-background),
+        0 0 5px var(--color-background);
+
+    animation: floating-feedback
+        var(--feedback-duration, 1200ms)
+        ease-out
+        forwards;
+}
+
+.floating-feedback[data-variant="positive"] {
+    color: var(--color-success);
+}
+
+.floating-feedback[data-variant="negative"] {
+    color: var(--color-danger);
+}
+
+@keyframes floating-feedback {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform: translate(
+            -50%,
+            calc(-50% - 55px)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-feedback {
+        animation-name: floating-feedback-fade;
+    }
+
+    @keyframes floating-feedback-fade {
+        from {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        to {
+            opacity: 0;
+            transform: translate(-50%, -50%);
+        }
+    }
+}

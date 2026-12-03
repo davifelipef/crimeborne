@@ -153,4 +153,5 @@ export default {
     "action.leaveStore": "Fugir da loja",
 
     "mission.policeAlerted": "A polícia foi chamada.",
+    "mission.policeArrivalTime": "Tempo até a chegada da polícia",
 };

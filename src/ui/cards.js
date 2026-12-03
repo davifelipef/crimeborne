@@ -7,6 +7,12 @@ export function renderCards(container, actions, onAction) {
         button.type = "button";
         button.className = "action-card";
         button.dataset.action = action.id;
+
+        if (action.payload?.choiceId) {
+            button.dataset.choiceId =
+                action.payload.choiceId;
+        }
+
         button.disabled = Boolean(action.disabled);
 
         const label = document.createElement("span");

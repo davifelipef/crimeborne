@@ -24,6 +24,12 @@ import {
 
 import { Career } from "./ui/career.js";
 
+import {
+    getFeedbackOrigin,
+    showFloatingFeedback,
+    clearFloatingFeedback
+} from "./ui/floating-feedback.js";
+
 const preferences = loadPreferences();
 
 setLanguage(preferences.language);
@@ -102,6 +108,39 @@ document.addEventListener("visibilitychange", () => {
 
 window.addEventListener("pageshow", () => {
     engine.synchronizeTimers();
+});
+
+let feedbackOrigin = null;
+
+engine.on(EVENTS.ACTION_STARTED, action => {
+    feedbackOrigin = getFeedbackOrigin(
+        action.choiceId
+    );
+});
+
+engine.on(EVENTS.ACTION_COMPLETED, action => {
+    if (document.visibilityState === "visible") {
+        const origin =
+            getFeedbackOrigin(action.choiceId) ??
+            feedbackOrigin;
+
+        showFloatingFeedback(
+            origin,
+            action.changes
+        );
+    }
+
+    feedbackOrigin = null;
+});
+
+engine.on(EVENTS.ACTION_INTERRUPTED, () => {
+    feedbackOrigin = null;
+});
+
+engine.on(EVENTS.GAME_RESET, () => {
+    feedbackOrigin = null;
+
+    clearFloatingFeedback();
 });
 
 render();

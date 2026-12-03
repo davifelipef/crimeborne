@@ -9,6 +9,7 @@
 @import "./mission.css";
 @import "./resolution.css";
 @import "./career.css";
+@import "./feedback.css";
 
 :root {
     font-family: Arial, Helvetica, sans-serif;

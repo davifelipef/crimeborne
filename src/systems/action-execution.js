@@ -40,7 +40,8 @@ export function startAction(engine, choice) {
 }
 
 export function completeAction(engine, applyChoice) {
-    const action = engine.getState().mission.activeAction;
+    const previousState = engine.getState();
+    const action = previousState.mission.activeAction;
 
     if (!action) {
         return false;
@@ -52,7 +53,26 @@ export function completeAction(engine, applyChoice) {
         applyChoice(state);
     });
 
-    engine.emit(EVENTS.ACTION_COMPLETED, action);
+    const currentState = engine.getState();
+
+    const changes = {
+        money:
+            currentState.mission.loot.money -
+            previousState.mission.loot.money,
+
+        notoriety:
+            currentState.career.notoriety -
+            previousState.career.notoriety,
+
+        wanted:
+            currentState.player.wantedLevel -
+            previousState.player.wantedLevel
+    };
+
+    engine.emit(EVENTS.ACTION_COMPLETED, {
+        ...action,
+        changes
+    });
 
     return true;
 }
