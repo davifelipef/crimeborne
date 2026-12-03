@@ -71,7 +71,7 @@ export default {
     "action.confirmMission": "Confirm mission",
 
     "crime.storeRobbery.arrival": "The mission has begun. Choose how to proceed.",
-    "crime.storeRobbery.progress": "The police have been called! You can continue or finish the mission.",
+    "crime.storeRobbery.progress": "Choose your next actions or end the mission.",
     "crime.storeRobbery.completed": "Objective completed! Finish the mission before the police arrive.",
 
     "action.advance": "Advance",
@@ -141,4 +141,16 @@ export default {
     "career.totalLootLost": "Total lost loot",
 
     "career.emptyHistory": "No missions recorded.",
+
+    "action.testA": "Action A",
+    "action.testB": "Action B",
+    "action.testC": "Action C",
+    "action.testD": "Action D",
+    "action.testE": "Action E",
+    "action.testF": "Action F",
+
+    "action.proceed": "Proceed",
+    "action.leaveStore": "Leave the store",
+
+    "mission.policeAlerted": "The police have been called.",
 };

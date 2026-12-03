@@ -1,3 +1,5 @@
+import { OUTCOMES } from "../outcomes.js";
+
 export const STORE_ROBBERY = Object.freeze({
     id: "store-robbery",
 
@@ -25,22 +27,45 @@ export const STORE_ROBBERY = Object.freeze({
 
             choices: [
                 {
-                    id: "advance",
-                    label: "action.advance",
+                    id: "action-a",
+                    label: "action.testA",
                     duration: 2,
                     repeatable: false,
-                    next: "progress",
+
                     effects: {
-                        wanted: 1,
-                        money: 125,
-                        notoriety: 1,
-                        alertPolice: true
+                        notoriety: 1
                     }
                 },
+
                 {
-                    id: "withdraw",
-                    label: "action.withdraw",
-                    outcome: "aborted"
+                    id: "action-b",
+                    label: "action.testB",
+                    duration: 4,
+                    repeatable: false,
+
+                    effects: {
+                        money: 50,
+                        notoriety: 1
+                    }
+                },
+
+                {
+                    id: "action-c",
+                    label: "action.testC",
+                    duration: 3,
+                    repeatable: false,
+
+                    effects: {
+                        wanted: 1,
+                        notoriety: 2
+                    }
+                },
+
+                {
+                    id: "proceed",
+                    label: "action.proceed",
+                    repeatable: false,
+                    next: "progress"
                 }
             ]
         },
@@ -50,34 +75,46 @@ export const STORE_ROBBERY = Object.freeze({
 
             choices: [
                 {
-                    id: "complete-objective",
-                    label: "action.completeObjective",
-                    duration: 4,
+                    id: "action-d",
+                    label: "action.testD",
+                    duration: 3,
                     repeatable: false,
-                    next: "completed",
+
                     effects: {
-                        wanted: 1,
-                        money: 125,
+                        money: 75
+                    }
+                },
+
+                {
+                    id: "action-e",
+                    label: "action.testE",
+                    duration: 5,
+                    repeatable: false,
+
+                    effects: {
+                        money: 100,
                         notoriety: 2
                     }
                 },
+
+                {
+                    id: "action-f",
+                    label: "action.testF",
+                    duration: 2,
+                    repeatable: false,
+
+                    effects: {
+                        wanted: 1,
+                        notoriety: 3
+                    }
+                },
+
                 {
                     id: "finish",
-                    label: "action.finishMission",
-                    outcome: "success"
-                }
-            ]
-        },
-
-        completed: {
-            description: "crime.storeRobbery.completed",
-
-            choices: [
-                {
-                    id: "finish",
-                    label: "action.finishMission",
+                    label: "action.leaveStore",
                     duration: 3,
-                    outcome: "success"
+                    repeatable: false,
+                    outcome: OUTCOMES.SUCCESS
                 }
             ]
         }

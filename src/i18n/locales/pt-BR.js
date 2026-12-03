@@ -71,7 +71,7 @@ export default {
     "action.confirmMission": "Confirmar missão",
 
     "crime.storeRobbery.arrival": "A missão começou. Escolha como deseja prosseguir.",
-    "crime.storeRobbery.progress": "A polícia foi acionada! Você pode continuar ou encerrar a missão.",
+    "crime.storeRobbery.progress": "Decida suas próximas ações ou encerre a missão.",
     "crime.storeRobbery.completed": "Objetivo concluído! Encerre a missão antes que a polícia chegue.",
 
     "action.advance": "Avançar",
@@ -141,4 +141,16 @@ export default {
     "career.totalLootLost": "Espólio total perdido",
 
     "career.emptyHistory": "Nenhuma missão registrada.",
+
+    "action.testA": "Ação A",
+    "action.testB": "Ação B",
+    "action.testC": "Ação C",
+    "action.testD": "Ação D",
+    "action.testE": "Ação E",
+    "action.testF": "Ação F",
+
+    "action.proceed": "Prosseguir",
+    "action.leaveStore": "Fugir da loja",
+
+    "mission.policeAlerted": "A polícia foi chamada.",
 };

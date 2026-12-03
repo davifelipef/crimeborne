@@ -33,6 +33,7 @@ export function startAction(engine, choice) {
 
     engine.updateState(state => {
         state.mission.activeAction = action;
+        state.mission.actionsStarted += 1;
     });
 
     engine.emit(EVENTS.ACTION_STARTED, action);

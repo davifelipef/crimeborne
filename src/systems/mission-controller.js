@@ -109,6 +109,8 @@ export function finishMission(engine, outcome) {
 }
 
 export function executeMissionChoice(engine, choiceId) {
+    const previousState = engine.getState();
+
     engine.synchronizeTimers();
 
     const state = engine.getState();
@@ -116,6 +118,12 @@ export function executeMissionChoice(engine, choiceId) {
     if (
         state.screen !== SCREENS.EXECUTION ||
         state.mission.stage !== "execution"
+    ) {
+        return;
+    }
+
+    if (
+        previousState.mission.step !== state.mission.step
     ) {
         return;
     }
@@ -131,6 +139,17 @@ export function executeMissionChoice(engine, choiceId) {
 
     if (choice.duration > 0) {
         startAction(engine, choice);
+
+        const mission = engine.getState().mission;
+
+        if (
+            mission.actionsStarted === 2 &&
+            !mission.policeAlerted &&
+            !mission.policeArrived
+        ) {
+            alertPolice(engine);
+        }
+
         return;
     }
 
@@ -191,10 +210,6 @@ function commitMissionChoice(engine, choice) {
         step: state.mission.step,
         choiceId: choice.id
     });
-
-    if (choice.effects?.alertPolice) {
-        alertPolice(engine);
-    }
 
     const outcome = resolveOutcome(
         engine.getState(),

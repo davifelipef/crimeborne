@@ -12,13 +12,25 @@ export function renderMissionExecution(
     const timerContainer = document.createElement("div");
     timerContainer.id = "mission-timer";
 
-    const timer = context.timer;
-
-    if (timer) {
+    if (context.timer) {
         renderTimer(timerContainer, {
-            ...timer,
+            ...context.timer,
             label: t("mission.timeRemaining")
         });
+    }
+
+    if (
+        state.mission.policeAlerted &&
+        !state.mission.policeArrived
+    ) {
+        const alert = document.createElement("p");
+
+        alert.className = "mission-police-alert";
+        alert.textContent = t("mission.policeAlerted");
+
+        alert.setAttribute("role", "status");
+
+        panel.append(alert);
     }
 
     const loot = document.createElement("div");
